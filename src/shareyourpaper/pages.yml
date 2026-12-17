@@ -13,6 +13,9 @@
 #   layout:       plain (default), library or bootstrap (src/_includes/layouts)
 #   first_party:  true for a page whose URL must contain oa.works, so the API
 #                 treats its deposits as coming from OA.Works' own sites
+#   api:          left out, the page uses its environment's API. Set it only to
+#                 make the API fail on purpose: the same API is used everywhere,
+#                 whichever environment the page is built for
 #
 # Give a test that reads the owner's inbox a page of its own, so two tests
 # running at once never read each other's emails.
@@ -83,6 +86,10 @@
   description: Names the repository the embed tells authors their paper will go to.
   config:
     repo_name: Example University Repository
+
+- name: service-down
+  description: Points the embed at an API address that never answers, so every lookup fails.
+  api: https://api.example.invalid
 
 - name: terms
   description: Adds a link to the repository's additional terms to the deposit agreement.

@@ -106,7 +106,15 @@ for (const env of envList) {
       config.owner = page.owner || `syp-${env.name}-${page.name.replace(/\./g, "-")}@email.ghostinspector.com`;
     }
     Object.assign(config, page.config);
-    const options = { api: env.api };
+    const api = page.api || env.api;
+    if (page.api) {
+      const url = checkUrl(page.api, `${page.name}.api`);
+      if (page.api.endsWith("/")) fail(`${page.name}.api must not end with a slash: ${page.api}`);
+      if (REAL_DEPOSIT_APIS.includes(url.hostname) && env.demo !== true) {
+        fail(`page "${page.name}" uses ${url.hostname} in environment "${env.name}" without demo: true, so its deposits would reach the real Zenodo`);
+      }
+    }
+    const options = { api };
     if (env.demo) options.demo = true;
     options.config = config;
 

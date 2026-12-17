@@ -17,7 +17,7 @@ The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-gr
 | File | What it holds |
 |---|---|
 | `src/shareyourpaper/environments.yml` | Environments: where each loads `embed.js` from, which API it calls, and `demo` |
-| `src/shareyourpaper/pages.yml` | Pages: each one's config options, owner and layout |
+| `src/shareyourpaper/pages.yml` | Pages: each one's config options, owner and layout, and (rarely) an API address of its own |
 | `src/_data/shareyourpaper.js` | Combines the two (every page × every environment) and checks them |
 | `src/shareyourpaper/page.njk` | Writes each page |
 | `src/_includes/layouts/` | Page layouts: `plain` (default), `library` (a university library's stylesheet) and `bootstrap` (a page that loads Bootstrap) |
@@ -38,7 +38,7 @@ A page's owner is a Ghost Inspector inbox unique to its environment and page, `s
 
 The build stops with an error if:
 
-- an environment uses the production API (`api.oa.works`) without `demo: true`, which would deposit to the real Zenodo;
+- an environment, or a page that sets its own `api`, uses the production API (`api.oa.works`) without `demo: true`, which would deposit to the real Zenodo;
 - a page's URL contains `oa.works`, `openaccessbutton.org` or `shareyourpaper.org`, unless the page is marked `first_party`. The API treats deposits from such URLs as coming from OA.Works' own sites, which changes what happens to them. For the same reason, the site itself must never be hosted at an address containing one of those;
 - a name, URL or config value is malformed.
 
