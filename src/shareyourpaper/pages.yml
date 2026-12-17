@@ -1,0 +1,110 @@
+# ShareYourPaper test pages. Each one is built for every environment in
+# environments.yml, at /shareyourpaper/<environment>/<name> ("home" is the
+# environment's root, /shareyourpaper/<environment>/).
+#
+#   name:         lower case letters, numbers, dots and hyphens
+#   description:  what the page is for
+#   config:       embed config options (see the handbook). Use example.edu for
+#                 any address or link: never a real library's or person's.
+#   owner:        left out, the owner is a Ghost Inspector inbox unique to the
+#                 environment and page: syp-<environment>-<name>@email.ghostinspector.com.
+#                 Tests read it from the page (_oab.config.owner) rather than
+#                 hard-coding it. "none" leaves the owner out.
+#   layout:       plain (default), library or sidebar (src/_includes/layouts)
+#   first_party:  true for a page whose URL must contain oa.works, so the API
+#                 treats its deposits as coming from OA.Works' own sites
+#
+# Give a test that reads the owner's inbox a page of its own, so two tests
+# running at once never read each other's emails.
+
+# Pages for tests --------------------------------------------------------------
+
+- name: home
+  description: No options. The page for any test that needs no option and does not read the owner's inbox.
+
+- name: email-deposit
+  description: No options. Its owner inbox receives the successful deposit email.
+
+- name: email-deposit-pdf
+  description: No options. Its owner inbox receives the successful deposit email for a publisher PDF.
+
+- name: email-request-only
+  description: No options. Its owner inbox receives the request-only (dark) deposit email.
+
+- name: email-request-only-logged
+  description: No options. Its owner inbox receives the request-only deposit email for the test that also checks /deposits.
+
+- name: email-redeposit
+  description: No options. Its owner inbox receives the redeposit email for an already-open paper.
+
+- name: email-forward
+  description: No options. Its owner inbox receives a flagged file the depositor confirmed.
+
+- name: email-admin-link
+  description: No options. Its owner inbox receives the review email whose admin link deposits the flagged file.
+
+- name: community
+  description: Adds deposits to a Zenodo sandbox community.
+  config:
+    community: test-community-oab
+
+- name: ror
+  description: Applies an organisation's open access policy to results.
+  config:
+    ror: 042nb2s44
+
+- name: pilot
+  description: Shows the pilot notice.
+  config:
+    pilot: true
+
+- name: oa-deposit-off
+  description: Points already-open papers to their free version instead of offering a deposit.
+  config:
+    oa_deposit_off: true
+
+- name: dark-deposit-off
+  description: Asks authors of papers that cannot be shared to request permission instead of making a request-only deposit.
+  config:
+    dark_deposit_off: true
+
+- name: no-contact
+  description: No owner, so the no-DOI link falls back to help@shareyourpaper.org.
+  owner: none
+  config:
+    repo_name: Zenodo
+
+- name: old-way
+  description: The no-DOI link and pilot notice point to the library's old deposit form.
+  config:
+    old_way: https://example.edu/deposit-form
+
+- name: first-party-oa.works
+  description: Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards, for example).
+  first_party: true
+
+# Pages for checking styling ---------------------------------------------------
+
+- name: styled-library
+  description: The embed inside a university library site's stylesheet (Bootstrap 3 based).
+  layout: library
+
+- name: sidebar
+  description: The embed in a narrow sidebar column beside page content.
+  layout: sidebar
+
+- name: css-off
+  description: The embed without its own CSS.
+  config:
+    css_off: true
+
+- name: bootstrap-off
+  description: The embed without Bootstrap classes.
+  config:
+    bootstrap_off: true
+
+- name: long-names
+  description: A long repository name and additional terms, to check wrapping.
+  config:
+    repo_name: Example University Institutional Repository for Scholarly, Creative and Administrative Works
+    terms: https://example.edu/repository/terms-of-deposit-and-additional-conditions

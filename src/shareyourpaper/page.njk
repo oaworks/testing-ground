@@ -1,0 +1,9 @@
+---
+pagination:
+  data: shareyourpaper.builds
+  size: 1
+  alias: build
+permalink: "{{ build.permalink }}"
+eleventyExcludeFromCollections: true
+---
+{% include "layouts/" + build.page.layout + ".njk" %}
