@@ -84,6 +84,23 @@
   config:
     terms: https://example.edu/terms
 
+- name: email
+  description: No owner, so contact links use the email option instead.
+  owner: none
+  config:
+    email: library@example.edu
+
+- name: deposit-help
+  description: Asks for permission instead of a request-only deposit, with the "I've got permission" email going to deposit_help rather than the owner.
+  config:
+    dark_deposit_off: true
+    deposit_help: deposit-help@example.edu
+
+- name: not-library
+  description: For services that are not a library, so results say "We have checked" instead of "The library has checked".
+  config:
+    not_library: true
+
 - name: first-party-oa.works
   description: Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards, for example).
   first_party: true
