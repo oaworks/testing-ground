@@ -10,7 +10,7 @@ The pages are generated with [Eleventy](https://www.11ty.dev/) from a few data f
 /shareyourpaper/<branch>/     a branch or pull request being tested, e.g. 4002-syp-embed-fix
 ```
 
-The site's home page lists every environment and page, with each page's config and the tests that use it.
+The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-ground` Cloudflare Pages project in the OA.Works account). Its home page lists every environment and page, with each page's config and the tests that use it.
 
 ## How it fits together
 
