@@ -79,6 +79,11 @@
   config:
     old_way: https://example.edu/deposit-form
 
+- name: repo-name
+  description: Names the repository the embed tells authors their paper will go to.
+  config:
+    repo_name: Example University Repository
+
 - name: terms
   description: Adds a link to the repository's additional terms to the deposit agreement.
   config:
