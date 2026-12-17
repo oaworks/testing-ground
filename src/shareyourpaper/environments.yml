@@ -1,0 +1,30 @@
+# ShareYourPaper environments. Every page in pages.yml is built once per
+# environment, at /shareyourpaper/<environment>/<page>.
+#
+#   embed:  where the page loads embed.js from
+#   api:    the API the embed calls (no trailing slash). Deposits go to the
+#           same host with bg. in front, e.g. https://bg.api.oaworks.dev
+#   demo:   true sends deposits to the Zenodo sandbox. Required with
+#           api.oa.works, so production tests never make real deposits.
+#           Not needed on staging, where every deposit goes to the sandbox.
+#   skip:   page names not to build for this environment (optional)
+#
+# To test a pull request, add an environment whose embed is that branch's
+# Cloudflare preview, and remove it once the branch is merged. For a one-off
+# build against any embed and API, set SYP_EMBED and SYP_API instead (see README).
+
+production:
+  description: The live embed against the production API, with deposits sent to the Zenodo sandbox.
+  embed: https://shareyourpaper.org/embed.js
+  api: https://api.oa.works
+  demo: true
+
+staging:
+  description: The dev embed against the staging API. Every staging deposit goes to the Zenodo sandbox.
+  embed: https://dev.shareyourpaper.org/embed.js
+  api: https://api.oaworks.dev
+
+4002-syp-embed-fix:
+  description: The embed from the 4002-syp-embed-fix branch of oaworks/shareyourpaper, against the staging API. An example pull request environment; remove it once that branch is merged.
+  embed: https://4002-syp-embed-fix.shareyourpaper.pages.dev/embed.js
+  api: https://api.oaworks.dev

@@ -1,41 +1,85 @@
 # testing-ground
 
-A stable environment to test ShareYourPaper outside our normal infrastructure. Each page is a mock library website that loads the embed with one set of institution settings (`config`). GitHub Pages serves them at `https://oaworks.github.io/testing-ground/<path>`, with no build step: changes pushed to `master` go live within a minute or two.
+Pages for testing OA.Works embeds, such as ShareYourPaper, outside OA.Works' own sites. Ghost Inspector tests open these pages to check the embed the way a library's website would use it.
 
-## Layout
+The pages are generated with [Eleventy](https://www.11ty.dev/) from a few data files and hosted on Cloudflare Pages. Each product has a folder, and inside it a folder per environment, all built from the same list of pages:
 
-- `shareyourpaper/dev/`: the dev embed (`dev.shareyourpaper.org/embed.js`) against the beta API. Tests use these.
-- `shareyourpaper/live/`: the live embed, mostly copies of real institutions’ set-ups.
+```
+/shareyourpaper/production/   the live embed, production API, deposits to the Zenodo sandbox (demo: true)
+/shareyourpaper/staging/      the dev embed, staging API (every staging deposit goes to the sandbox)
+/shareyourpaper/<branch>/     a branch or pull request being tested, e.g. 4002-syp-embed-fix
+```
 
-## Pages used by Ghost Inspector
+The site's home page lists every environment and page, with each page's config and the tests that use it.
 
-All tests below are in the [ShareYourPaper Website](https://app.ghostinspector.com/suites/698f58e862ccce610d71b1f5) suite, which runs daily.
+## How it fits together
 
-| Page | Config | Tests |
-|---|---|---|
-| [`dev/default`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/default) | `owner` | [dark deposit (library default)](https://app.ghostinspector.com/tests/698f58e862ccce610d71b1ff), [go back (general)](https://app.ghostinspector.com/tests/698f58e862ccce610d71b204), [redeposit (library default)](https://app.ghostinspector.com/tests/698f58e862ccce610d71b20d) |
-| [`dev/default-with-owner`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/default-with-owner) | `owner` | [url update on entry & restart (embed)](https://app.ghostinspector.com/tests/698f58e862ccce610d71b214), [no-DOI link (owner only)](https://app.ghostinspector.com/tests/6afdf70ed91c3d29ed5dc55d) |
-| [`dev/nodoi-old-way-form`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/nodoi-old-way-form) | `owner`, `old_way` (a form URL) | [no-DOI link (old_way form)](https://app.ghostinspector.com/tests/6afdf2b11bafb433d7121713) |
-| [`dev/nodoi-no-contact`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/nodoi-no-contact) | none | [no-DOI link (no contact set)](https://app.ghostinspector.com/tests/6afdf63cd91c3d29ed5db1cb) |
-| [`dev/community`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/community) | `owner`, `community` | [AAM upload to community](https://app.ghostinspector.com/tests/698f58e862ccce610d71b1fa) |
-| [`dev/pilot-mode-on`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/pilot-mode-on) | `owner`, `pilot` | [pilot mode](https://app.ghostinspector.com/tests/698f58e862ccce610d71b20b) |
-| [`dev/with-policy`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/with-policy) | `owner`, `ror` | [oa policy response override](https://app.ghostinspector.com/tests/698f58e862ccce610d71b20a) |
-| [`dev/zenodo`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/zenodo) | `owner` | [SYP open deposit is published on Zenodo with its file and metadata](https://app.ghostinspector.com/tests/6b09becd531271b690b7936f) |
-| [`dev/zenodo-community`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/zenodo-community) | `owner`, `community` | [SYP embargoed deposit is embargoed on Zenodo and in its community](https://app.ghostinspector.com/tests/6b09becd6a68569e23d913a4) |
-| [`dev/forward`](https://oaworks.github.io/testing-ground/shareyourpaper/dev/forward) | `owner` | [SYP sends a flagged file to the library when the depositor confirms it](https://app.ghostinspector.com/tests/6b09becd6a68569e23d913c9) |
+| File | What it holds |
+|---|---|
+| `src/shareyourpaper/environments.yml` | Environments: where each loads `embed.js` from, which API it calls, and `demo` |
+| `src/shareyourpaper/pages.yml` | Pages: each one's config options, owner, layout and the tests that use it |
+| `src/_data/shareyourpaper.js` | Combines the two (every page × every environment) and checks them |
+| `src/shareyourpaper/page.njk` | Writes each page |
+| `src/_includes/layouts/` | Page layouts: `plain` (default), `library` (a university library's stylesheet) and `sidebar` (a narrow column) |
 
-## Adding a page
+Each page loads the embed like this, with `api`, `demo` and `config` filled in from the data files:
 
-Copy a page in `shareyourpaper/dev/` and change its `config`. Use `example.edu` for any addresses or links. Add the page to the table above once a Ghost Inspector test uses it.
+```html
+<div id="shareyourpaper"></div>
+<script src="https://dev.shareyourpaper.org/embed.js"></script>
+<script>_oab = shareyourpaper({"api":"https://api.oaworks.dev","config":{"owner":"syp-staging-community@email.ghostinspector.com","community":"test-community-oab"}});</script>
+```
+
+### Owners
+
+A page's owner is a Ghost Inspector inbox unique to its environment and page, `syp-<environment>-<page>@email.ghostinspector.com`, so emails from different environments and tests never mix. Tests read it from the page with JavaScript (`_oab.config.owner`) rather than hard-coding it. A page can set `owner: none`, or its own owner, in `pages.yml`. Never use a real library's or person's address: use `example.edu` for any other address or link.
+
+### Checks the build makes
+
+The build stops with an error if:
+
+- an environment uses the production API (`api.oa.works`) without `demo: true`, which would deposit to the real Zenodo;
+- a page's URL contains `oa.works`, `openaccessbutton.org` or `shareyourpaper.org`, unless the page is marked `first_party`. The API treats deposits from such URLs as coming from OA.Works' own sites, which changes what happens to them. For the same reason, the site itself must never be hosted at an address containing one of those;
+- a name, URL or config value is malformed.
+
+## Changing pages and environments
+
+- **Add a page:** add an entry to `pages.yml`. It's built for every environment. If a test reads the owner's inbox, give the test a page of its own so tests running at once don't read each other's emails.
+- **Test a pull request:** add an environment to `environments.yml` whose `embed` is that branch's Cloudflare preview (e.g. `https://<branch>.shareyourpaper.pages.dev/embed.js`), and remove it once the branch is merged.
+- **Remove a page:** check no Ghost Inspector test uses it first (its `tests` list, and a search of the suites).
+
+Changes merged to `master` go live once Cloudflare Pages finishes building, usually within a minute or two. Every other branch gets its own preview address.
+
+## Using the pages in Ghost Inspector
+
+The ShareYourPaper suite builds its start URLs from an `environment` variable holding an environment's base address, e.g. `https://oaworks-testing-ground.pages.dev/shareyourpaper/staging`, then adds the page: `{{environment}}/community?doi=…`. The home page shows each environment's value. Pointing the suite at another environment means changing that one value (or the suite's data source row).
 
 ## Running locally
 
-From the repo root:
+```
+npm install
+npm start
+```
+
+Then open http://localhost:8080. To build pages for any embed and API, for example code you're running yourself, set these when building; they add an environment called `local` (or `SYP_ENVIRONMENT`):
 
 ```
-python3 -m http.server 8000
+SYP_EMBED=http://localhost:8001/content/embed.js SYP_API=https://api.oaworks.dev npm start
 ```
 
-Then open e.g. `http://localhost:8000/shareyourpaper/dev/default.html`. Include `.html`, which GitHub Pages lets you leave out.
+`SYP_DEMO=true` adds `demo: true`. One limit: the embed sends deposits to the API's host with `bg.` in front (`https://bg.api.oaworks.dev`), so deposits only work against an API that has that `bg.` host.
 
-To try unreleased embed code, also run `python3 -m http.server 8001` in a `shareyourpaper` checkout, and point a page’s script tag at `http://localhost:8001/content/embed.js`. Change it back before committing. Ghost Inspector runs in the cloud, so it can only test the GitHub Pages copy.
+To check the Cloudflare behaviour (extensionless URLs, headers, 404s), build and serve the output with Cloudflare's local server: `npm run build && npx wrangler pages dev _site`.
+
+## Cloudflare Pages settings
+
+| Setting | Value |
+|---|---|
+| Production branch | `master` |
+| Build command | `npm run build` |
+| Build output directory | `_site` |
+| Node version | from `.node-version` |
+
+## Older pages
+
+`shareyourpaper/dev/`, `shareyourpaper/live/` and `shareyourpaper/oix*.html` are the hand-written pages from before this setup, still served by GitHub Pages at `https://oaworks.github.io/testing-ground/<path>`. The original "ShareYourPaper Website" and "ShareYourPaper vs OIX" Ghost Inspector suites still use them, so they stay until those suites retire. They're not part of the Cloudflare build. `syp-test-file.docx` and `syp_aam_incorrect_test_file.pdf` stay for the same reason; new tests use the copies in R2.

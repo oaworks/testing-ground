@@ -1,0 +1,17 @@
+{
+  "name": "testing-ground",
+  "private": true,
+  "description": "Test pages for OA.Works embeds, generated per product and environment. Built with Eleventy, hosted on Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^4.1.0"
+  }
+}

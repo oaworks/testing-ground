@@ -1,0 +1,77 @@
+---
+permalink: index.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OA.Works testing ground</title>
+<style>
+  :root { --ink: #1d2433; --muted: #5b6474; --line: #dde1e8; --soft: #f5f7fa; --accent: #2f5fd0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem; }
+  h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
+  p { margin: .25rem 0 .75rem; max-width: 72ch; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  td.name { white-space: nowrap; font-weight: 600; }
+  td.used { min-width: 13rem; }
+  td.links a { margin-right: .6rem; white-space: nowrap; }
+  ul.tests { margin: 0; padding-left: 1.1rem; }
+  .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; background: #e8eefc; color: var(--accent); margin-left: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>OA.Works testing ground</h1>
+<p class="muted">Pages for testing OA.Works embeds outside OA.Works' own sites. Every page is generated per environment from data files in <a href="https://github.com/oaworks/testing-ground">oaworks/testing-ground</a>; its README explains how to add a page or an environment.</p>
+
+<h2>ShareYourPaper</h2>
+<p>Each page loads the environment's <code>embed.js</code> with the page's config. A page's owner is a Ghost Inspector inbox, <code>syp-&lt;environment&gt;-&lt;page&gt;@email.ghostinspector.com</code>, unless the page says otherwise.</p>
+
+<h3>Environments</h3>
+<table>
+  <thead><tr><th>Environment</th><th>Embed</th><th>API</th><th>Ghost Inspector <code>environment</code> value</th></tr></thead>
+  <tbody>
+  {%- for env in shareyourpaper.environments %}
+    <tr>
+      <td class="name">{{ env.name }}{% if env.demo %}<span class="tag">demo</span>{% endif %}<div class="muted" style="font-weight:400;white-space:normal">{{ env.description }}</div></td>
+      <td><code>{{ env.embed }}</code></td>
+      <td><code>{{ env.api }}</code></td>
+      <td><code class="base" data-path="/shareyourpaper/{{ env.name }}">/shareyourpaper/{{ env.name }}</code></td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+
+<h3>Pages</h3>
+<table>
+  <thead><tr><th>Page</th><th>What it's for</th><th>Config (besides owner)</th><th>Used by</th><th>Open</th></tr></thead>
+  <tbody>
+  {%- for page in shareyourpaper.pages %}
+    <tr>
+      <td class="name">{{ page.name }}</td>
+      <td>{{ page.description }}{% if page.owner == "none" %} <span class="muted">No owner.</span>{% endif %}{% if page.layout != "plain" %} <span class="muted">Layout: {{ page.layout }}.</span>{% endif %}</td>
+      <td>{% if page.config | length %}<code>{{ page.config | dump }}</code>{% else %}<span class="muted">none</span>{% endif %}</td>
+      <td class="used">{% if page.tests.length %}<ul class="tests">{% for t in page.tests %}<li>{{ t }}</li>{% endfor %}</ul>{% else %}<span class="muted">no test yet</span>{% endif %}</td>
+      <td class="links">
+        {%- for b in shareyourpaper.builds %}{% if b.page.name == page.name %}<a href="{{ b.url }}">{{ b.env.name }}</a>{% endif %}{% endfor -%}
+      </td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</main>
+<script>
+  document.querySelectorAll("code.base").forEach(function (el) { el.textContent = location.origin + el.dataset.path; });
+</script>
+</body>
+</html>
