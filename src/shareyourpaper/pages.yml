@@ -10,7 +10,7 @@
 #                 environment and page: syp-<environment>-<name>@email.ghostinspector.com.
 #                 Tests read it from the page (_oab.config.owner) rather than
 #                 hard-coding it. "none" leaves the owner out.
-#   layout:       plain (default), library or sidebar (src/_includes/layouts)
+#   layout:       plain (default), library, sidebar or bootstrap (src/_includes/layouts)
 #   first_party:  true for a page whose URL must contain oa.works, so the API
 #                 treats its deposits as coming from OA.Works' own sites
 #
@@ -105,7 +105,8 @@
     css_off: true
 
 - name: bootstrap-off
-  description: The embed without Bootstrap classes.
+  description: The embed without Bootstrap classes, on a page that loads Bootstrap (where the embed would otherwise add them).
+  layout: bootstrap
   config:
     bootstrap_off: true
 
