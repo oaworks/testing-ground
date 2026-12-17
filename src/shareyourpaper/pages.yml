@@ -22,11 +22,8 @@
 - name: home
   description: No options. The page for any test that needs no option and does not read the owner's inbox.
 
-- name: email-deposit
-  description: No options. Its owner inbox receives the successful deposit email.
-
 - name: email-deposit-pdf
-  description: No options. Its owner inbox receives the successful deposit email for a publisher PDF.
+  description: No options. Its owner inbox receives the successful deposit email for the publisher PDF end-to-end test.
 
 - name: email-request-only
   description: No options. Its owner inbox receives the request-only (dark) deposit email.
