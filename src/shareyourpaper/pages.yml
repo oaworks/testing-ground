@@ -10,7 +10,7 @@
 #                 environment and page: syp-<environment>-<name>@email.ghostinspector.com.
 #                 Tests read it from the page (_oab.config.owner) rather than
 #                 hard-coding it. "none" leaves the owner out.
-#   layout:       plain (default), library, sidebar or bootstrap (src/_includes/layouts)
+#   layout:       plain (default), library or bootstrap (src/_includes/layouts)
 #   first_party:  true for a page whose URL must contain oa.works, so the API
 #                 treats its deposits as coming from OA.Works' own sites
 #
@@ -94,10 +94,6 @@
 - name: styled-library
   description: The embed inside a university library site's stylesheet (Bootstrap 3 based).
   layout: library
-
-- name: sidebar
-  description: The embed in a narrow sidebar column beside page content.
-  layout: sidebar
 
 - name: css-off
   description: The embed without its own CSS.
