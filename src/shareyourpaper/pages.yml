@@ -34,6 +34,12 @@
 - name: email-request-only-logged
   description: No options. Its owner inbox receives the request-only deposit email for the test that also checks /deposits.
 
+- name: email-accepted-manuscript
+  description: No options. Its owner inbox receives the successful deposit email for the accepted manuscript end-to-end test.
+
+- name: email-bronze
+  description: No options. Its owner inbox receives the successful deposit email for the bronze paper end-to-end test.
+
 - name: email-redeposit
   description: No options. Its owner inbox receives the redeposit email for an already-open paper.
 
