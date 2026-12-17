@@ -28,9 +28,6 @@
 - name: email-request-only
   description: No options. Its owner inbox receives the request-only (dark) deposit email.
 
-- name: email-request-only-logged
-  description: No options. Its owner inbox receives the request-only deposit email for the test that also checks /deposits.
-
 - name: email-accepted-manuscript
   description: No options. Its owner inbox receives the successful deposit email for the accepted manuscript end-to-end test.
 
