@@ -20,7 +20,7 @@ The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-gr
 | `src/shareyourpaper/pages.yml` | Pages: each one's config options, owner and layout |
 | `src/_data/shareyourpaper.js` | Combines the two (every page × every environment) and checks them |
 | `src/shareyourpaper/page.njk` | Writes each page |
-| `src/_includes/layouts/` | Page layouts: `plain` (default), `library` (a university library's stylesheet), `sidebar` (a narrow column) and `bootstrap` (a page that loads Bootstrap) |
+| `src/_includes/layouts/` | Page layouts: `plain` (default), `library` (a university library's stylesheet) and `bootstrap` (a page that loads Bootstrap) |
 
 Each page loads the embed like this, with `api`, `demo` and `config` filled in from the data files:
 
