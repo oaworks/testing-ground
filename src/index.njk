@@ -23,9 +23,7 @@ permalink: index.html
   th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
   td.name { white-space: nowrap; font-weight: 600; }
-  td.used { min-width: 13rem; }
   td.links a { margin-right: .6rem; white-space: nowrap; }
-  ul.tests { margin: 0; padding-left: 1.1rem; }
   .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; background: #e8eefc; color: var(--accent); margin-left: 4px; }
 </style>
 </head>
@@ -54,14 +52,13 @@ permalink: index.html
 
 <h3>Pages</h3>
 <table>
-  <thead><tr><th>Page</th><th>What it's for</th><th>Config (besides owner)</th><th>Used by</th><th>Open</th></tr></thead>
+  <thead><tr><th>Page</th><th>What it's for</th><th>Config (besides owner)</th><th>Open</th></tr></thead>
   <tbody>
   {%- for page in shareyourpaper.pages %}
     <tr>
       <td class="name">{{ page.name }}</td>
       <td>{{ page.description }}{% if page.owner == "none" %} <span class="muted">No owner.</span>{% endif %}{% if page.layout != "plain" %} <span class="muted">Layout: {{ page.layout }}.</span>{% endif %}</td>
       <td>{% if page.config | length %}<code>{{ page.config | dump }}</code>{% else %}<span class="muted">none</span>{% endif %}</td>
-      <td class="used">{% if page.tests.length %}<ul class="tests">{% for t in page.tests %}<li>{{ t }}</li>{% endfor %}</ul>{% else %}<span class="muted">no test yet</span>{% endif %}</td>
       <td class="links">
         {%- for b in shareyourpaper.builds %}{% if b.page.name == page.name %}<a href="{{ b.url }}">{{ b.env.name }}</a>{% endif %}{% endfor -%}
       </td>

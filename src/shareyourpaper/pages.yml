@@ -13,7 +13,6 @@
 #   layout:       plain (default), library or sidebar (src/_includes/layouts)
 #   first_party:  true for a page whose URL must contain oa.works, so the API
 #                 treats its deposits as coming from OA.Works' own sites
-#   tests:        Ghost Inspector tests that use the page, in the ShareYourPaper suite
 #
 # Give a test that reads the owner's inbox a page of its own, so two tests
 # running at once never read each other's emails.
@@ -22,71 +21,42 @@
 
 - name: home
   description: No options. The page for any test that needs no option and does not read the owner's inbox.
-  tests:
-    - go back (general)
-    - url update on entry & restart (embed)
-    - no-DOI link (owner only)
-    - SYP asks to confirm when given a file that doesn't match the paper
-    - shareyourpaper embed returns deposit option
-    - SYP open deposit is published on Zenodo with its file and metadata
-    - SYP redeposit is logged in /deposits
 
 - name: email-deposit
   description: No options. Its owner inbox receives the successful deposit email.
-  tests:
-    - SYP allows AAM deposit when appropriate
 
 - name: email-deposit-pdf
   description: No options. Its owner inbox receives the successful deposit email for a publisher PDF.
-  tests:
-    - SYP allows publisher PDF deposit when the version check passes
 
 - name: email-request-only
   description: No options. Its owner inbox receives the request-only (dark) deposit email.
-  tests:
-    - dark deposit (library default)
 
 - name: email-request-only-logged
   description: No options. Its owner inbox receives the request-only deposit email for the test that also checks /deposits.
-  tests:
-    - SYP dark deposit is logged in /deposits as dark
 
 - name: email-redeposit
   description: No options. Its owner inbox receives the redeposit email for an already-open paper.
-  tests:
-    - redeposit (library default)
 
 - name: email-forward
   description: No options. Its owner inbox receives a flagged file the depositor confirmed.
-  tests:
-    - SYP sends a flagged file to the library when the depositor confirms it
 
 - name: email-admin-link
   description: No options. Its owner inbox receives the review email whose admin link deposits the flagged file.
-  tests:
-    - SYP admin link deposits a flagged file the depositor confirmed
 
 - name: community
   description: Adds deposits to a Zenodo sandbox community.
   config:
     community: test-community-oab
-  tests:
-    - AAM upload to community
-    - SYP embargoed deposit is embargoed on Zenodo and in its community
 
 - name: ror
   description: Applies an organisation's open access policy to results.
   config:
     ror: 042nb2s44
-  tests:
-    - oa policy response override
 
 - name: pilot
   description: Shows the pilot notice.
   config:
     pilot: true
-  tests:
-    - pilot mode
 
 - name: oa-deposit-off
   description: Points already-open papers to their free version instead of offering a deposit.
@@ -103,15 +73,11 @@
   owner: none
   config:
     repo_name: Zenodo
-  tests:
-    - no-DOI link (no contact set)
 
 - name: old-way
   description: The no-DOI link and pilot notice point to the library's old deposit form.
   config:
     old_way: https://example.edu/deposit-form
-  tests:
-    - no-DOI link (old_way form)
 
 - name: first-party-oa.works
   description: Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards, for example).

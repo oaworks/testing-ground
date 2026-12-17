@@ -66,7 +66,7 @@ function environments() {
 }
 
 function pages() {
-  const list = (read("pages.yml") || []).map((page) => ({ layout: "plain", config: {}, tests: [], ...page }));
+  const list = (read("pages.yml") || []).map((page) => ({ layout: "plain", config: {}, ...page }));
   const seen = new Set();
   for (const page of list) {
     if (!page.name || !PAGE_SLUG.test(page.name)) fail(`page name "${page.name}" must be lower case letters, numbers, dots and hyphens`);

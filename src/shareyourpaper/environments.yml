@@ -24,7 +24,3 @@ staging:
   embed: https://dev.shareyourpaper.org/embed.js
   api: https://api.oaworks.dev
 
-4002-syp-embed-fix:
-  description: The embed from the 4002-syp-embed-fix branch of oaworks/shareyourpaper, against the staging API. An example pull request environment; remove it once that branch is merged.
-  embed: https://4002-syp-embed-fix.shareyourpaper.pages.dev/embed.js
-  api: https://api.oaworks.dev

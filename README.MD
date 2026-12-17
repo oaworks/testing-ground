@@ -7,17 +7,17 @@ The pages are generated with [Eleventy](https://www.11ty.dev/) from a few data f
 ```
 /shareyourpaper/production/   the live embed, production API, deposits to the Zenodo sandbox (demo: true)
 /shareyourpaper/staging/      the dev embed, staging API (every staging deposit goes to the sandbox)
-/shareyourpaper/<branch>/     a branch or pull request being tested, e.g. 4002-syp-embed-fix
+/shareyourpaper/<branch>/     a branch or pull request being tested, when there is one
 ```
 
-The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-ground` Cloudflare Pages project in the OA.Works account). Its home page lists every environment and page, with each page's config and the tests that use it.
+The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-ground` Cloudflare Pages project in the OA.Works account). Its home page lists every environment and page, with each page's config.
 
 ## How it fits together
 
 | File | What it holds |
 |---|---|
 | `src/shareyourpaper/environments.yml` | Environments: where each loads `embed.js` from, which API it calls, and `demo` |
-| `src/shareyourpaper/pages.yml` | Pages: each one's config options, owner, layout and the tests that use it |
+| `src/shareyourpaper/pages.yml` | Pages: each one's config options, owner and layout |
 | `src/_data/shareyourpaper.js` | Combines the two (every page × every environment) and checks them |
 | `src/shareyourpaper/page.njk` | Writes each page |
 | `src/_includes/layouts/` | Page layouts: `plain` (default), `library` (a university library's stylesheet) and `sidebar` (a narrow column) |
@@ -46,7 +46,7 @@ The build stops with an error if:
 
 - **Add a page:** add an entry to `pages.yml`. It's built for every environment. If a test reads the owner's inbox, give the test a page of its own so tests running at once don't read each other's emails.
 - **Test a pull request:** add an environment to `environments.yml` whose `embed` is that branch's Cloudflare preview (e.g. `https://<branch>.shareyourpaper.pages.dev/embed.js`), and remove it once the branch is merged.
-- **Remove a page:** check no Ghost Inspector test uses it first (its `tests` list, and a search of the suites).
+- **Remove a page:** check no Ghost Inspector test uses it first, by searching the suites for its name.
 
 Changes merged to `master` go live once Cloudflare Pages finishes building, usually within a minute or two. Every other branch gets its own preview address.
 
