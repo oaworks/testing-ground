@@ -46,8 +46,8 @@
 - name: confirmed-file-forward
   description: No options. Its owner inbox is read by the "depositor confirming their file is correct on third-party page forwards it to owner for review" test.
 
-- name: flagged-deposit
-  description: No options. Its owner inbox is read by the "flagged deposit on third-party page works end to end" test.
+- name: owner-override
+  description: No options. Its owner inbox is read by the "owner overriding the file check on third-party page deposits the file to zenodo" test.
 
 - name: community
   description: Adds deposits to a Zenodo sandbox community.
