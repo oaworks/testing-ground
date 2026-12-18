@@ -8,6 +8,9 @@ export default function (eleventyConfig) {
   // Cloudflare Pages headers file, copied as is.
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
+  // Browsers ask every page's site for /favicon.ico. Without one, each test run logs a 404 in the console.
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
+
   return {
     dir: { input: "src", output: "_site" },
     templateFormats: ["njk"],
