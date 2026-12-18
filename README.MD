@@ -80,6 +80,6 @@ To check the Cloudflare behaviour (extensionless URLs, headers, 404s), build and
 | Build output directory | `_site` |
 | Node version | from `.node-version` |
 
-## Older pages
+## Test files
 
-`shareyourpaper/dev/`, `shareyourpaper/live/` and `shareyourpaper/oix*.html` are the hand-written pages from before this setup, still served by GitHub Pages at `https://oaworks.github.io/testing-ground/<path>`. The original "ShareYourPaper Website" and "ShareYourPaper vs OIX" Ghost Inspector suites still use them, so they stay until those suites retire. They're not part of the Cloudflare build. `syp-test-file.docx` and `syp_aam_incorrect_test_file.pdf` stay for the same reason; new tests use the copies in R2.
+The files the tests upload aren't kept here. They're in the Cloudflare R2 bucket `ghostinspector-syp-test-files`, and the Ghost Inspector suite's variables point at them.
