@@ -117,6 +117,10 @@
   description: Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards, for example).
   first_party: true
 
+- name: first-party-oa.works-request-only
+  description: Like first-party-oa.works, but its owner inbox receives the request-only deposit email, so that test doesn't share an inbox with the flagged deposit test.
+  first_party: true
+
 # Pages for checking styling ---------------------------------------------------
 
 - name: styled-library
