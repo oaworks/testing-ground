@@ -1,6 +1,6 @@
 # ShareYourPaper test pages. Each one is built for every environment in
-# environments.yml, at /shareyourpaper/<environment>/<name> ("home" is the
-# environment's root, /shareyourpaper/<environment>/).
+# environments.yml, at /shareyourpaper/<environment>/<name>. The environment's
+# root, /shareyourpaper/<environment>/, lists its pages; no test uses it.
 #
 #   name:         lower case letters, numbers, dots and hyphens
 #   description:  what the page is for
@@ -22,7 +22,7 @@
 
 # Pages for tests --------------------------------------------------------------
 
-- name: home
+- name: default
   description: No options. The page for any test that needs no option and does not read the owner's inbox.
 
 - name: email-deposit-pdf
