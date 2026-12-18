@@ -44,7 +44,7 @@ The build stops with an error if:
 
 ## Changing pages and environments
 
-- **Add a page:** add an entry to `pages.yml`. It's built for every environment. If a test reads the owner's inbox, give the test a page of its own so tests running at once don't read each other's emails.
+- **Add a page:** add an entry to `pages.yml`. It's built for every environment. If a test reads the owner's inbox, give the test a page of its own so tests running at once don't read each other's emails. Name that page after the test, and use the same name in the test's depositor address, `syp-<name>-{{timestamp}}@email.ghostinspector.com`.
 - **Test a pull request:** add an environment to `environments.yml` whose `embed` is that branch's Cloudflare preview (e.g. `https://<branch>.shareyourpaper.pages.dev/embed.js`), and remove it once the branch is merged.
 - **Remove a page:** check no Ghost Inspector test uses it first, by searching the suites for its name.
 

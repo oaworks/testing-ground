@@ -18,33 +18,36 @@
 #                 whichever environment the page is built for
 #
 # Give a test that reads the owner's inbox a page of its own, so two tests
-# running at once never read each other's emails.
+# running at once never read each other's emails. Name the page after the test
+# (a few words of its name), and use the same name in the test's depositor
+# address, syp-<name>-{{timestamp}}@email.ghostinspector.com, so the page, the
+# inbox (syp-<environment>-<name>) and the depositor all point to one test.
 
 # Pages for tests --------------------------------------------------------------
 
 - name: default
   description: No options. The page for any test that needs no option and does not read the owner's inbox.
 
-- name: email-deposit-pdf
-  description: No options. Its owner inbox receives the successful deposit email for the publisher PDF end-to-end test.
+- name: publisher-pdf-deposit
+  description: No options. Its owner inbox is read by the "publisher pdf deposit works end to end" test.
 
-- name: email-request-only
-  description: No options. Its owner inbox receives the request-only (dark) deposit email.
+- name: request-only-deposit
+  description: No options. Its owner inbox is read by the "request-only deposit on third-party page works end to end" test.
 
-- name: email-accepted-manuscript
-  description: No options. Its owner inbox receives the successful deposit email for the accepted manuscript end-to-end test.
+- name: accepted-manuscript-deposit
+  description: No options. Its owner inbox is read by the "accepted manuscript deposit works end to end" test.
 
-- name: email-bronze
-  description: No options. Its owner inbox receives the successful deposit email for the bronze paper end-to-end test.
+- name: bronze-deposit
+  description: No options. Its owner inbox is read by the "bronze paper deposit works end to end" test.
 
-- name: email-redeposit
-  description: No options. Its owner inbox receives the redeposit email for an already-open paper.
+- name: redeposit
+  description: No options. Its owner inbox is read by the "redeposit on third-party page works end to end" test.
 
-- name: email-forward
-  description: No options. Its owner inbox receives a flagged file the depositor confirmed.
+- name: confirmed-file-forward
+  description: No options. Its owner inbox is read by the "depositor confirming their file is correct on third-party page forwards it to owner for review" test.
 
-- name: email-admin-link
-  description: No options. Its owner inbox receives the review email whose admin link deposits the flagged file.
+- name: flagged-deposit
+  description: No options. Its owner inbox is read by the "flagged deposit on third-party page works end to end" test.
 
 - name: community
   description: Adds deposits to a Zenodo sandbox community.
@@ -113,13 +116,14 @@
   config:
     not_library: true
 
-- name: first-party-oa.works
-  description: Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards, for example).
+- name: oa.works-confirmed-file-review
+  description: Stands in for shareyourpaper.org. Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards), and it has shareyourpaper.org's settings. Its owner inbox is read by the "depositor confirming their file is correct on oa.works site sends it to owner for review" test.
   first_party: true
-
-- name: first-party-oa.works-request-only
-  description: Like first-party-oa.works, but its owner inbox receives the request-only deposit email, so that test doesn't share an inbox with the flagged deposit test.
-  first_party: true
+  config:
+    repo_name: Zenodo
+    oa_deposit_off: true
+    dark_deposit_off: true
+    not_library: true
 
 # Pages for checking styling ---------------------------------------------------
 
