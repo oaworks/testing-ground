@@ -1,0 +1,143 @@
+# ShareYourPaper test pages. Each one is built for every environment in
+# environments.yml, at /shareyourpaper/<environment>/<name>. The environment's
+# root, /shareyourpaper/<environment>/, lists its pages; no test uses it.
+#
+#   name:         lower case letters, numbers, dots and hyphens
+#   description:  what the page is for
+#   config:       embed config options (see the handbook). Use example.edu for
+#                 any address or link: never a real library's or person's.
+#   owner:        left out, the owner is a Ghost Inspector inbox unique to the
+#                 environment and page: syp-<environment>-<name>@email.ghostinspector.com.
+#                 Tests read it from the page (_oab.config.owner) rather than
+#                 hard-coding it. "none" leaves the owner out.
+#   layout:       plain (default), library or bootstrap (src/_includes/layouts)
+#   first_party:  true for a page whose URL must contain oa.works, so the API
+#                 treats its deposits as coming from OA.Works' own sites
+#   api:          left out, the page uses its environment's API. Set it only to
+#                 make the API fail on purpose: the same API is used everywhere,
+#                 whichever environment the page is built for
+#
+# Give a test that reads the owner's inbox a page of its own, so two tests
+# running at once never read each other's emails. Name the page after the test
+# (a few words of its name), and use the same name in the test's depositor
+# address, syp-<name>-{{timestamp}}@email.ghostinspector.com, so the page, the
+# inbox (syp-<environment>-<name>) and the depositor all point to one test.
+
+# Pages for tests --------------------------------------------------------------
+
+- name: default
+  description: No options. The page for any test that needs no option and does not read the owner's inbox.
+
+- name: publisher-pdf-deposit
+  description: No options. Its owner inbox is read by the "publisher pdf deposit works end to end" test.
+
+- name: request-only-deposit
+  description: No options. Its owner inbox is read by the "request-only deposit on third-party page works end to end" test.
+
+- name: accepted-manuscript-deposit
+  description: No options. Its owner inbox is read by the "accepted manuscript deposit works end to end" test.
+
+- name: bronze-deposit
+  description: No options. Its owner inbox is read by the "bronze paper deposit works end to end" test.
+
+- name: redeposit
+  description: No options. Its owner inbox is read by the "redeposit on third-party page works end to end" test.
+
+- name: confirmed-file-forward
+  description: No options. Its owner inbox is read by the "depositor confirming their file is correct on third-party page forwards it to owner for review" test.
+
+- name: flagged-deposit
+  description: No options. Its owner inbox is read by the "flagged deposit on third-party page works end to end" test.
+
+- name: community
+  description: Adds deposits to a Zenodo sandbox community.
+  config:
+    community: test-community-oab
+
+- name: ror
+  description: Applies an organisation's open access policy to results.
+  config:
+    ror: 042nb2s44
+
+- name: pilot
+  description: Shows the pilot notice.
+  config:
+    pilot: true
+
+- name: oa-deposit-off
+  description: Points already-open papers to their free version instead of offering a deposit.
+  config:
+    oa_deposit_off: true
+
+- name: dark-deposit-off
+  description: Asks authors of papers that cannot be shared to request permission instead of making a request-only deposit.
+  config:
+    dark_deposit_off: true
+
+- name: no-contact
+  description: No owner, so the no-DOI link falls back to help@shareyourpaper.org.
+  owner: none
+  config:
+    repo_name: Zenodo
+
+- name: old-way
+  description: The no-DOI link and pilot notice point to the library's old deposit form.
+  config:
+    old_way: https://example.edu/deposit-form
+
+- name: repo-name
+  description: Names the repository the embed tells authors their paper will go to.
+  config:
+    repo_name: Example University Repository
+
+- name: service-down
+  description: Points the embed at an API address that never answers, so every lookup fails.
+  api: https://api.example.invalid
+
+- name: terms
+  description: Adds a link to the repository's additional terms to the deposit agreement.
+  config:
+    terms: https://example.edu/terms
+
+- name: email
+  description: No owner, so contact links use the email option instead.
+  owner: none
+  config:
+    email: library@example.edu
+
+- name: deposit-help
+  description: Asks for permission instead of a request-only deposit, with the "I've got permission" email going to deposit_help rather than the owner.
+  config:
+    dark_deposit_off: true
+    deposit_help: deposit-help@example.edu
+
+- name: not-library
+  description: For services that are not a library, so results say "We have checked" instead of "The library has checked".
+  config:
+    not_library: true
+
+- name: oa.works-confirmed-file-review
+  description: Stands in for shareyourpaper.org. Its URL contains oa.works, so the API treats its deposits as coming from OA.Works' own sites (review emails rather than forwards), and it has shareyourpaper.org's settings. Its owner inbox is read by the "depositor confirming their file is correct on oa.works site sends it to owner for review" test.
+  first_party: true
+  config:
+    repo_name: Zenodo
+    oa_deposit_off: true
+    dark_deposit_off: true
+    not_library: true
+
+# Pages for checking styling ---------------------------------------------------
+
+- name: styled-library
+  description: The embed inside a university library site's stylesheet (Bootstrap 3 based).
+  layout: library
+
+- name: css-off
+  description: The embed without its own CSS.
+  config:
+    css_off: true
+
+- name: bootstrap-off
+  description: The embed without Bootstrap classes, on a page that loads Bootstrap (where the embed would otherwise add them).
+  layout: bootstrap
+  config:
+    bootstrap_off: true

@@ -1,0 +1,56 @@
+---
+permalink: index.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OA.Works testing ground</title>
+{% include "list-style.njk" %}
+</head>
+<body>
+<main>
+<h1>OA.Works testing ground</h1>
+<p class="muted">Pages for testing OA.Works embeds outside OA.Works' own sites. Every page is generated per environment from data files in <a href="https://github.com/oaworks/testing-ground">oaworks/testing-ground</a>; its README explains how to add a page or an environment.</p>
+
+<h2>ShareYourPaper</h2>
+<p>Each page loads the environment's <code>embed.js</code> with the page's config. A page's owner is a Ghost Inspector inbox, <code>syp-&lt;environment&gt;-&lt;page&gt;@email.ghostinspector.com</code>, unless the page says otherwise.</p>
+
+<h3>Environments</h3>
+<table>
+  <thead><tr><th>Environment</th><th>Embed</th><th>API</th><th>Ghost Inspector <code>environment</code> value</th></tr></thead>
+  <tbody>
+  {%- for env in shareyourpaper.environments %}
+    <tr>
+      <td class="name"><a href="/shareyourpaper/{{ env.name }}/">{{ env.name }}</a>{% if env.demo %}<span class="tag">demo</span>{% endif %}<div class="muted" style="font-weight:400;white-space:normal">{{ env.description }}</div></td>
+      <td><code>{{ env.embed }}</code></td>
+      <td><code>{{ env.api }}</code></td>
+      <td><code class="base" data-path="/shareyourpaper/{{ env.name }}">/shareyourpaper/{{ env.name }}</code></td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+
+<h3>Pages</h3>
+<table>
+  <thead><tr><th>Page</th><th>What it's for</th><th>Config (besides owner)</th><th>Open</th></tr></thead>
+  <tbody>
+  {%- for page in shareyourpaper.pages %}
+    <tr>
+      <td class="name">{{ page.name }}</td>
+      <td>{{ page.description }}{% if page.owner == "none" %} <span class="muted">No owner.</span>{% endif %}{% if page.layout != "plain" %} <span class="muted">Layout: {{ page.layout }}.</span>{% endif %}</td>
+      <td>{% if page.config | length %}<code>{{ page.config | dump }}</code>{% else %}<span class="muted">none</span>{% endif %}</td>
+      <td class="links">
+        {%- for b in shareyourpaper.builds %}{% if b.page.name == page.name %}<a href="{{ b.url }}">{{ b.env.name }}</a>{% endif %}{% endfor -%}
+      </td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</main>
+<script>
+  document.querySelectorAll("code.base").forEach(function (el) { el.textContent = location.origin + el.dataset.path; });
+</script>
+</body>
+</html>
