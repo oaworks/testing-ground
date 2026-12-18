@@ -1,0 +1,39 @@
+---
+pagination:
+  data: shareyourpaper.environments
+  size: 1
+  alias: env
+permalink: "shareyourpaper/{{ env.name }}/index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ShareYourPaper {{ env.name }} pages | OA.Works testing ground</title>
+{% include "list-style.njk" %}
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">OA.Works testing ground</a> › ShareYourPaper</p>
+<h1>ShareYourPaper: {{ env.name }}{% if env.demo %}<span class="tag">demo</span>{% endif %}</h1>
+<p>{{ env.description }}</p>
+<p>Embed <code>{{ env.embed }}</code>, API <code>{{ env.api }}</code>. This page only lists the environment's test pages: it doesn't load the embed, and no test uses it.</p>
+
+<table>
+  <thead><tr><th>Page</th><th>What it's for</th><th>Config (besides owner)</th></tr></thead>
+  <tbody>
+  {%- for b in shareyourpaper.builds %}{% if b.env.name == env.name %}
+    <tr>
+      <td class="name"><a href="{{ b.url }}">{{ b.page.name }}</a></td>
+      <td>{{ b.page.description }}{% if b.page.owner == "none" %} <span class="muted">No owner.</span>{% endif %}{% if b.page.layout != "plain" %} <span class="muted">Layout: {{ b.page.layout }}.</span>{% endif %}</td>
+      <td>{% if b.page.config | length %}<code>{{ b.page.config | dump }}</code>{% else %}<span class="muted">none</span>{% endif %}</td>
+    </tr>
+  {%- endif %}{% endfor %}
+  </tbody>
+</table>
+</main>
+</body>
+</html>

@@ -71,6 +71,7 @@ function pages() {
   for (const page of list) {
     if (!page.name || !PAGE_SLUG.test(page.name)) fail(`page name "${page.name}" must be lower case letters, numbers, dots and hyphens`);
     if (seen.has(page.name)) fail(`page "${page.name}" is listed twice`);
+    if (page.name === "index") fail(`"index" is reserved for each environment's list of pages; choose another page name`);
     seen.add(page.name);
     if ("owner" in (page.config || {})) fail(`page "${page.name}": set owner with the page's owner field, not in config`);
     if (!fs.existsSync(path.join(here, "..", "_includes", "layouts", `${page.layout}.njk`))) {
@@ -95,8 +96,7 @@ const builds = [];
 for (const env of envList) {
   for (const page of pageList) {
     if ((env.skip || []).includes(page.name)) continue;
-    const home = page.name === "home";
-    const urlPath = `/shareyourpaper/${env.name}/${home ? "" : page.name}`;
+    const urlPath = `/shareyourpaper/${env.name}/${page.name}`;
     const found = firstPartyIn(urlPath);
     if (page.first_party && !found.length) fail(`page "${page.name}" is first_party, so its URL needs one of ${FIRST_PARTY.join(", ")}`);
     if (!page.first_party && found.length) fail(`${urlPath} contains ${found}; only first_party pages may`);
@@ -122,7 +122,7 @@ for (const env of envList) {
       env,
       page,
       url: urlPath,
-      permalink: `shareyourpaper/${env.name}/${home ? "index" : page.name}.html`,
+      permalink: `shareyourpaper/${env.name}/${page.name}.html`,
       options,
     });
   }

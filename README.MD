@@ -10,7 +10,7 @@ The pages are generated with [Eleventy](https://www.11ty.dev/) from a few data f
 /shareyourpaper/<branch>/     a branch or pull request being tested, when there is one
 ```
 
-The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-ground` Cloudflare Pages project in the OA.Works account). Its home page lists every environment and page, with each page's config.
+The site is at https://oaworks-testing-ground.pages.dev (the `oaworks-testing-ground` Cloudflare Pages project in the OA.Works account). Its home page lists every environment and page, with each page's config. Each environment's root, such as `/shareyourpaper/staging/`, lists that environment's pages; it doesn't load the embed, and tests never use it.
 
 ## How it fits together
 
@@ -52,7 +52,7 @@ Changes merged to `master` go live once Cloudflare Pages finishes building, usua
 
 ## Using the pages in Ghost Inspector
 
-The ShareYourPaper suite builds its start URLs from an `environment` variable holding an environment's base address, e.g. `https://oaworks-testing-ground.pages.dev/shareyourpaper/staging`, then adds the page: `{{environment}}/community?doi=…`. The home page shows each environment's value. Pointing the suite at another environment means changing that one value (or the suite's data source row).
+The ShareYourPaper suite builds its start URLs from an `environment` variable holding an environment's base address, e.g. `https://oaworks-testing-ground.pages.dev/shareyourpaper/staging`, then adds the page: `{{environment}}/community?doi=…`. A test that needs no option uses the `default` page, `{{environment}}/default`. The home page shows each environment's value. Pointing the suite at another environment means changing that one value (or the suite's data source row).
 
 ## Running locally
 
